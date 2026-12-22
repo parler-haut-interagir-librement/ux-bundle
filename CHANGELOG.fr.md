@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=44e5c1508cb20302ce1e2f1f5d83d02157ba64d913922cb699d348a250dac7a1 -->
+<!-- phil-dev source-sha256=227412e157103480c3292b797efabdb82427ffe58e0b239f00c8309808ed25be -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `phil/ux-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.4-alpha - 2026-12-22
+
+### Modifié
+
+- Exige `phil/ux-css` 0.8, la version mineure qui sort avec lui, et aucune plus ancienne.
+
+### Sécurité
+
+- Exige `twig/twig` 3.32.1 : la version de sécurité de Twig du 2026-12-21 corrige les avis sur les versions antérieures,
+  qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé), `CVE-2026-156288`, `CVE-2026-156285` et
+  `CVE-2026-156286`.
 
 ## 0.1.3-alpha - 2026-12-16
 

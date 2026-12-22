@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=97fb0a2d74c2ae86486498acfdee37c98783fb887e6667b181f45d14e034845c -->
+<!-- phil-dev source-sha256=324506fe14f3eaf2a0e882b6be5b94cc6001b266669a9c0fcd92b0dc99b4e3a5 -->
 # Installation
 
 | Prérequis | Version | Pourquoi |
@@ -6,7 +6,7 @@
 | PHP | 8.5 ou plus récent | Le plancher que déclare le bundle |
 | `symfony/dependency-injection`, `symfony/config`, `symfony/http-kernel` | ^8.2 | La classe du bundle et sa configuration |
 | `symfony/twig-bundle`, `twig/twig` | ^8.2, ^3.30 | Le thème de formulaire et son espace de noms |
-| `phil/ux-css` | ^0.5 | La feuille de style que le bundle associe |
+| `phil/ux-css` | ^0.8 | La feuille de style que le bundle associe |
 | `symfony/form` | ^8.2 | Les formulaires dont le thème produit le rendu ; Symfony n'enregistre les thèmes de formulaire qu'avec lui |
 | `symfony/asset-mapper` | facultatif | La feuille de style servie sous `phil-ux/phil-ux.css` |
 
@@ -67,11 +67,11 @@ Sans AssetMapper, l'application importe `vendor/phil/ux-css/dist/phil-ux.css` pa
 
 ## Les composants
 
-Le bundle n'installe aucun composant. Les composants Twig de PHIL UX sont des recettes de phil/ux-kit, que le Symfony UX
-Toolkit copie dans l'application :
+Le bundle n'installe aucun composant. Les composants Twig de PHIL UX sont des recettes de phil/ux-kit-bundle, que le
+Symfony UX Toolkit copie dans l'application :
 
 ```sh
-php bin/console ux:install field --kit=github.com/parler-haut-interagir-librement/ux-kit
+php bin/console ux:install field --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 ```
 
 ## L'administration

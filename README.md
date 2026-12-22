@@ -11,8 +11,8 @@ phil/ux-bundle connects PHIL UX to Symfony. It does two things:
 - **The stylesheet of phil/ux-css.** With AssetMapper, the bundle maps the `dist/` directory of phil/ux-css as
   `phil-ux/`, so `asset('phil-ux/phil-ux.css')` serves the framework and the importmap can list it.
 
-The look itself lives in the public packages of PHIL UX: phil/ux-css, the stylesheet, and phil/ux-kit, the kit of Twig
-components that the Symfony UX Toolkit installs with `ux:install`. The bundle installs no component and copies no
+The look itself lives in the public packages of PHIL UX: phil/ux-css, the stylesheet, and phil/ux-kit-bundle, the kit of
+Twig components that the Symfony UX Toolkit installs with `ux:install`. The bundle installs no component and copies no
 file.
 
 Sites built on PHIL bundles use EasyAdmin as their back-office. EasyAdmin renders its own forms with its own theme,
@@ -50,7 +50,7 @@ composer require phil/ux-bundle
 
 ## Requirements
 
-PHP 8.5 or later; Symfony 8.2's dependency injection, configuration, form, HTTP kernel and Twig bundle; Twig 3.30;
+PHP 8.5 or later; Symfony 8.2.2's dependency injection, configuration, form, HTTP kernel and Twig bundle; Twig 3.32.1;
 phil/ux-css 0.5. AssetMapper is optional.
 
 ## Contributing

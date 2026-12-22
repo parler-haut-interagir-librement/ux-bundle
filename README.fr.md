@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=0462bd5d8cf4adc7ba02d44ccc8edbdf7c1a73fa92204331c68b9ba3842402cf -->
+<!-- phil-dev source-sha256=f9f371eed5195b7224f8c8c7169181d384d61c8487360d70f1f9971e91f1ac29 -->
 # phil/ux-bundle
 
 **PHIL UX dans une application Symfony : chaque formulaire à l'apparence de PHIL UX, et la feuille de style servie par AssetMapper.**
@@ -13,9 +13,9 @@ phil/ux-bundle relie PHIL UX à Symfony. Il fait deux choses :
 - **La feuille de style de phil/ux-css.** Avec AssetMapper, le bundle associe le répertoire `dist/` de phil/ux-css sous
   `phil-ux/`, si bien que `asset('phil-ux/phil-ux.css')` sert le cadriciel et que la table d'importation peut le lister.
 
-L'apparence elle-même vit dans les paquets publics de PHIL UX : phil/ux-css, la feuille de style, et phil/ux-kit, le kit
-de composants Twig que le Symfony UX Toolkit installe avec `ux:install`. Le bundle n'installe aucun composant et ne
-copie aucun fichier.
+L'apparence elle-même vit dans les paquets publics de PHIL UX : phil/ux-css, la feuille de style, et phil/ux-kit-bundle,
+le kit de composants Twig que le Symfony UX Toolkit installe avec `ux:install`. Le bundle n'installe aucun composant et
+ne copie aucun fichier.
 
 Les sites construits sur les bundles PHIL utilisent EasyAdmin comme administration. EasyAdmin produit le rendu de ses
 propres formulaires avec son propre thème, si bien que le thème de formulaire PHIL UX ne change pas l'administration ;
@@ -53,7 +53,7 @@ composer require phil/ux-bundle
 ## Prérequis
 
 PHP 8.5 ou plus récent ; l'injection de dépendances, la configuration, les formulaires, le noyau HTTP et le bundle Twig
-de Symfony 8.2 ; Twig 3.30 ; phil/ux-css 0.5. AssetMapper est facultatif.
+de Symfony 8.2.2 ; Twig 3.32.1 ; phil/ux-css 0.5. AssetMapper est facultatif.
 
 ## Contribuer
 
