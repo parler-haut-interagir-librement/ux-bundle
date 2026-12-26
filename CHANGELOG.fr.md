@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=227412e157103480c3292b797efabdb82427ffe58e0b239f00c8309808ed25be -->
+<!-- phil-dev source-sha256=d4b8f2ea1c1b21823eba8ff216fdeafe07161ff0f961dae729d90089174fcda7 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,17 @@
 Tous les changements notables de `phil/ux-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-26
+
+### Modifié
+
+- La documentation du thème de formulaire dit ce qui fait perdre le jeton CSRF d'un formulaire ou cache son refus, et
+  les tests vérifient que le thème garde un jeton sans état tel que Symfony l'écrit.
+- Exige `phil/ux-css` 0.9, la version mineure qui sort avec lui, et aucune plus ancienne.
+- **Rupture.** Le thème de formulaire écrit un `data-slot`, sans classe : `field`, `field-set`, `field-label`,
+  `field-legend`, `field-description` et `field-error` remplacent les classes `isField…`, que `phil/ux-css` 0.9 n'a plus.
+  Les styles d'une application qui lisent ces classes lisent plutôt le `data-slot` ; `isDanger` et `isRadioGroup` restent.
 
 ## 0.1.4-alpha - 2026-12-22
 

@@ -23,24 +23,37 @@ blocks of two themes give markup neither expects.
 
 | Block | What the theme writes |
 |---|---|
-| `form_row` | `<div class="isField" data-slot="field">`, the label with `isFieldLabel`, the errors, the widget and the help |
-| `form_row` of a compound field | `<fieldset class="isFieldSet" data-slot="field-set">` and its `<legend class="isFieldLegend">`: expanded choices, a date of three lists, a sub-form |
+| `form_row` | `<div data-slot="field">`, the label with `data-slot="field-label"`, the errors, the widget and the help |
+| `form_row` of a compound field | `<fieldset data-slot="field-set">` and its `<legend data-slot="field-legend">`: expanded choices, a date of three lists, a sub-form |
 | `form_row` with errors | `isDanger` and `data-invalid="true"` on the row; Symfony marks the control `aria-invalid="true"` |
-| `form_help` | `<div id="…_help" class="isFieldDescription" data-slot="field-description">` |
-| `form_errors` | `<div class="isFieldError" data-slot="field-error">` holding a `p` for one error, a `ul` for several, each with the id Symfony names in `aria-describedby` |
+| `form_help` | `<div id="…_help" data-slot="field-description">` |
+| `form_errors` | `<div data-slot="field-error">` holding a `p` for one error, a `ul` for several, each with the id Symfony names in `aria-describedby` |
 | `choice_widget_expanded` | `isRadioGroup` on the radio buttons of a single choice; check boxes keep the layout of phil/ux-css |
 
 Every other block is Symfony's. The classes the application gives in `row_attr`, `label_attr`, `help_attr` and `attr`
 are kept after the theme's own.
 
 ```html
-<div class="isField isDanger" data-slot="field" data-invalid="true">
-    <label class="isFieldLabel required" for="event_title">Title</label>
-    <div class="isFieldError" data-slot="field-error"><p id="event_title_error1">This value is too short.</p></div>
+<div data-slot="field" class="isDanger" data-invalid="true">
+    <label data-slot="field-label" class="required" for="event_title">Title</label>
+    <div data-slot="field-error"><p id="event_title_error1">This value is too short.</p></div>
     <input type="text" id="event_title" name="event[title]" required="required"
         aria-describedby="event_title_error1" aria-invalid="true">
 </div>
 ```
+
+## The CSRF token
+
+The hidden field of the token is written by `form_end`, or by `form_rest`, outside any row, and keeps what Symfony puts
+on it: with a stateless token, `data-controller="csrf-protection"`, which its Stimulus controller needs. The theme adds
+nothing to it.
+
+- `form_end(form, {render_rest: false})` writes no token: write `{{ form_widget(form._token) }}` yourself, or every
+  submission is refused.
+- A refused token is an error of the form itself, not of a field: a page that writes its rows one by one shows it only
+  with `{{ form_errors(form) }}`. Without it, the form comes back with no explanation.
+- A stateless token takes a submission of the same origin only: one from another subdomain, or behind a proxy that hides
+  the scheme from an older browser, is refused. See Symfony's documentation on stateless CSRF protection.
 
 ## Accessibility
 

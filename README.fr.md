@@ -1,12 +1,12 @@
-<!-- phil-dev source-sha256=f9f371eed5195b7224f8c8c7169181d384d61c8487360d70f1f9971e91f1ac29 -->
+<!-- phil-dev source-sha256=36cb8750a08ff38af8431702ba91dfbaa5f7aad0d7b5b84e5feb439ba90233e7 -->
 # phil/ux-bundle
 
 **PHIL UX dans une application Symfony : chaque formulaire à l'apparence de PHIL UX, et la feuille de style servie par AssetMapper.**
 
 phil/ux-bundle relie PHIL UX à Symfony. Il fait deux choses :
 
-- **Le thème de formulaire PHIL UX.** Chaque formulaire produit le rendu de ses rangées comme les champs du kit PHIL UX :
-  une rangée est un `isField`, les choix étendus et les sous-formulaires sont un `isFieldSet` nommé par une légende,
+- **Le thème de formulaire PHIL UX.** Chaque formulaire produit le rendu de ses rangées comme les champs du kit PHIL
+  UX : une rangée est un `field`, les choix étendus et les sous-formulaires sont un `field-set` nommé par une légende,
   l'aide et les erreurs sont liées au contrôle. Le bundle ajoute le thème à `twig.form_themes` comme Symfony ajoute son
   propre thème par défaut, si bien que rien ne s'écrit dans un gabarit ; les thèmes que l'application liste viennent
   après lui et l'emportent. Une clé le désactive.
@@ -53,7 +53,7 @@ composer require phil/ux-bundle
 ## Prérequis
 
 PHP 8.5 ou plus récent ; l'injection de dépendances, la configuration, les formulaires, le noyau HTTP et le bundle Twig
-de Symfony 8.2.2 ; Twig 3.32.1 ; phil/ux-css 0.5. AssetMapper est facultatif.
+de Symfony 8.2.2 ; Twig 3.32.1 ; phil/ux-css 0.9. AssetMapper est facultatif.
 
 ## Contribuer
 

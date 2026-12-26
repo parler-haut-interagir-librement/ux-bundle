@@ -6,6 +6,17 @@ All notable changes to `phil/ux-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-26
+
+### Changed
+
+- The documentation of the form theme says what loses the CSRF token of a form or hides its refusal, and the tests hold
+  that the theme keeps a stateless token as Symfony writes it.
+- Requires `phil/ux-css` 0.9, the minor version released with it, and no earlier one.
+- **Break.** The form theme writes a `data-slot`, without a class: `field`, `field-set`, `field-label`, `field-legend`,
+  `field-description` and `field-error` replace the classes `isField…`, which `phil/ux-css` 0.9 no longer has. The styles
+  of an application that read these classes read the `data-slot` instead; `isDanger` and `isRadioGroup` stay.
+
 ## 0.1.4-alpha - 2026-12-22
 
 ### Changed
